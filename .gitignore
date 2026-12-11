@@ -1,0 +1,23 @@
+# Base de datos local y logs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+server.log
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Perfil de navegador y lanzadores locales de Linux
+.chrome-profile/
+iniciar_flow_barbero.sh
+flow-barbero.desktop
+
+# Entregables escolares, empaquetados y capturas de trabajo
+*.pdf
+*.odt
+*.zip
+Entregable_Final_*.md
+qr_flowbarbero*.png
+capturas/

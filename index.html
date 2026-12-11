@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Barbero | Barbería &amp; Store en Culiacán</title>
+    <meta name="description" content="Flow Barbero: reserva tu cita en tiempo real y compra productos especializados para el cuidado masculino en Culiacán, Sinaloa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 2. MENÚ DE NAVEGACIÓN -->
+    <nav class="navegacion">
+        <a href="#inicio" class="logo">FLOW <span>BARBERO</span></a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" onclick="toggleMenuMovil()">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="enlaces" id="nav-enlaces">
+            <a href="#servicios" class="nav-link" onclick="cerrarMenuMovil()">Servicios</a>
+            <a href="#productos" class="nav-link" onclick="cerrarMenuMovil()">Productos</a>
+            <a href="#ubicacion" class="nav-link" onclick="cerrarMenuMovil()">Ubicación</a>
+            <button type="button" class="nav-btn-pedidos" onclick="abrirMisPedidos()">
+                <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                    <path d="M9 12h6M9 16h4"/>
+                </svg>
+                <span>Mis Pedidos</span>
+                <span id="orders-badge" class="badge-contador oculto">0</span>
+            </button>
+            <button type="button" class="enlace-reserva" id="btn-carrito-nav" onclick="toggleCarrito()">
+                <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18"/>
+                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span>MI CARRITO</span>
+                <span id="cart-count" class="badge-carrito">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. PÁGINA INICIAL (HERO) -->
+    <header id="inicio" class="presentacion">
+        <div class="bloque-texto">
+            <span class="tagline">CALIDAD DE ÉLITE EN CULIACÁN</span>
+            <h1>Domina tu Estilo</h1>
+            <p class="eslogan">"Tú ya tienes el flow, nosotros ponemos el barbero."</p>
+            <p class="subtitulo">Reserva tu cita en tiempo real y equipa tu rutina diaria con productos especializados de grooming masculino.</p>
+            <div class="hero-acciones">
+                <a href="#servicios" class="boton-cta">RESERVAR SERVICIO</a>
+                <a href="#productos" class="boton-cta-secundario">VER TIENDA</a>
+            </div>
+            <div class="hero-badges">
+                <span class="badge-item">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Agenda 24/7
+                </span>
+                <span class="badge-item">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="6"/>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                    Puntos Flow en cada compra
+                </span>
+                <span class="badge-item">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Culiacán, Sinaloa
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECCIÓN DE SERVICIOS -->
+        <section id="servicios" class="seccion-servicios">
+            <div class="seccion-encabezado">
+                <div>
+                    <h2 class="titulo">Nuestros Servicios</h2>
+                    <p class="seccion-sub">Agenda en minutos. Si combinas Corte + Barba, aplicamos automáticamente el precio de Servicio Completo.</p>
+                </div>
+            </div>
+
+            <div class="contenedor-tarjetas">
+                <article class="tarjeta">
+                    <div class="tarjeta-cuerpo">
+                        <span class="etiqueta-tiempo">25 min</span>
+                        <h3>Limpieza Sencilla</h3>
+                        <p>Ajuste de contornos en nuca y patillas para mantener tu corte fresco entre visitas.</p>
+                        <button type="button" class="btn-info" onclick="abrirDetalleServicio('limpieza')">VER DETALLES</button>
+                    </div>
+                    <div class="tarjeta-pie">
+                        <span class="costo">$100</span>
+                        <button type="button" class="boton-tarjeta" onclick="agregarAlCarrito('svc-limpieza', 'Limpieza Sencilla', 100, 'servicio', this)">AGREGAR</button>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-cuerpo">
+                        <span class="etiqueta-tiempo">45 min</span>
+                        <h3>Corte de Cabello</h3>
+                        <p>Diseño de imagen personalizado con acabado de precisión, lavado capilar y styling.</p>
+                        <button type="button" class="btn-info" onclick="abrirDetalleServicio('corte')">VER DETALLES</button>
+                    </div>
+                    <div class="tarjeta-pie">
+                        <span class="costo">$180</span>
+                        <button type="button" class="boton-tarjeta" onclick="agregarAlCarrito('svc-corte', 'Corte de Cabello', 180, 'servicio', this)">AGREGAR</button>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-cuerpo">
+                        <span class="etiqueta-tiempo">35 min</span>
+                        <h3>Ritual de Barba</h3>
+                        <p>Perfilado con navaja clásica, vapor ozono, toalla caliente y bálsamo hidratante.</p>
+                        <button type="button" class="btn-info" onclick="abrirDetalleServicio('barba')">VER DETALLES</button>
+                    </div>
+                    <div class="tarjeta-pie">
+                        <span class="costo">$140</span>
+                        <button type="button" class="boton-tarjeta" onclick="agregarAlCarrito('svc-barba', 'Ritual de Barba', 140, 'servicio', this)">AGREGAR</button>
+                    </div>
+                </article>
+
+                <article class="tarjeta destacado">
+                    <div class="tarjeta-cuerpo">
+                        <div class="tarjeta-top-meta">
+                            <span class="badge-premium">EL MÁS BUSCADO</span>
+                            <span class="etiqueta-tiempo">75 min</span>
+                        </div>
+                        <h3>Servicio Completo</h3>
+                        <p>Corte de cabello premium + Ritual de barba + Exfoliación facial profunda con carbón activado.</p>
+                        <button type="button" class="btn-info" onclick="abrirDetalleServicio('completo')">VER DETALLES</button>
+                    </div>
+                    <div class="tarjeta-pie">
+                        <span class="costo">$300</span>
+                        <button type="button" class="boton-tarjeta btn-rojo" onclick="agregarAlCarrito('svc-completo', 'Servicio Completo', 300, 'servicio', this)">ELEGIR</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. CATÁLOGO DE PRODUCTOS -->
+        <section id="productos" class="seccion-productos">
+            <div class="seccion-encabezado">
+                <div>
+                    <h2 class="titulo">Catálogo de Productos</h2>
+                    <p class="seccion-sub">Recoge gratis en sucursal el día de tu cita o solicita envío el mismo día en Culiacán.</p>
+                </div>
+                <div class="controles-catalogo">
+                    <div class="buscador-catalogo">
+                        <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="search" id="buscar-producto" placeholder="Buscar producto..." aria-label="Buscar producto">
+                    </div>
+                    <div class="filtros-catalogo" id="filtros-catalogo">
+                        <button type="button" class="filtro-btn activo" data-categoria="todos">Todos</button>
+                        <button type="button" class="filtro-btn" data-categoria="cabello">Cabello</button>
+                        <button type="button" class="filtro-btn" data-categoria="barba">Barba</button>
+                        <button type="button" class="filtro-btn" data-categoria="facial">Cuidado Facial</button>
+                        <button type="button" class="filtro-btn" data-categoria="fragancias">Fragancias &amp; Kits</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contenedor-tarjetas grid-productos" id="grid-productos">
+                <!-- Renderizado dinámicamente desde main.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- OVERLAY COMÚN PARA MODALES -->
+    <div id="overlay-comun" class="overlay-general" onclick="cerrarModales()">
+
+        <!-- 4. MODAL DETALLE DE PRODUCTO / SERVICIO -->
+        <div id="modal-detalle" class="modal-ventana modal-detalle" onclick="event.stopPropagation()">
+            <button type="button" class="cerrar" aria-label="Cerrar" onclick="cerrarModales()">&times;</button>
+            <div id="modal-detalle-imagen-wrap" class="modal-detalle-img oculto">
+                <img id="modal-detalle-img" src="" alt="">
+                <span id="modal-detalle-badge" class="badge-categoria"></span>
+            </div>
+            <div class="modal-detalle-contenido">
+                <div class="modal-detalle-meta">
+                    <span id="modal-submeta" class="submeta-texto"></span>
+                    <span id="modal-stock" class="stock-pill oculto">En stock</span>
+                </div>
+                <h2 id="modal-titulo" class="modal-titulo-borde"></h2>
+                <p id="modal-desc" class="modal-desc"></p>
+                <ul id="modal-lista" class="modal-lista"></ul>
+                <div id="modal-detalle-footer" class="modal-detalle-footer oculto">
+                    <span id="modal-precio" class="costo"></span>
+                    <button type="button" id="modal-btn-agregar" class="boton-final boton-inline">AÑADIR AL CARRITO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. MODAL CHECKOUT & MÉTODOS DE PAGO -->
+        <div id="modal-reserva" class="modal-ventana modal-checkout" onclick="event.stopPropagation()">
+            <button type="button" class="cerrar" aria-label="Cerrar" onclick="cerrarModales()">&times;</button>
+            <h2 id="checkout-titulo" class="modal-titulo-borde">CONFIRMAR PEDIDO</h2>
+
+            <div id="resumen-final" class="resumen-lista"></div>
+
+            <form id="form-checkout" class="formulario">
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="cliente-nombre">Nombre completo</label>
+                        <input type="text" id="cliente-nombre" placeholder="Ej. Héctor Caro" required>
+                    </div>
+                    <div class="campo">
+                        <label for="cliente-telefono">WhatsApp (confirmación)</label>
+                        <input type="tel" id="cliente-telefono" placeholder="667 123 4567" required>
+                    </div>
+                </div>
+
+                <!-- Datos de cita (visible solo si hay servicios) -->
+                <div id="bloque-cita" class="bloque-form oculto">
+                    <h4 class="bloque-titulo">Detalles de tu cita</h4>
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="cita-barbero">Barbero</label>
+                            <select id="cita-barbero">
+                                <option value="Cualquier barbero disponible">Cualquier barbero disponible</option>
+                                <option value="Hex C">Hex C</option>
+                                <option value="Kaiho B">Kaiho B</option>
+                                <option value="Cherry M">Cherry M</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="cita-fecha">Fecha y hora</label>
+                            <input type="datetime-local" id="cita-fecha">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logística de entrega (visible solo si hay productos) -->
+                <div id="bloque-envio" class="bloque-form oculto">
+                    <h4 class="bloque-titulo">Logística de entrega</h4>
+                    <div class="opciones-radio">
+                        <label class="opcion-card">
+                            <input type="radio" name="entrega" value="sucursal" checked onchange="actualizarResumenCheckout()">
+                            <div>
+                                <strong>Recoger en sucursal</strong>
+                                <span>Gratis · Listo en 30 min o el día de tu cita</span>
+                            </div>
+                        </label>
+                        <label class="opcion-card">
+                            <input type="radio" name="entrega" value="domicilio" onchange="actualizarResumenCheckout()">
+                            <div>
+                                <strong>Envío local Culiacán (+$45)</strong>
+                                <span>Entrega el mismo día en zona urbana</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="campo-direccion-wrap" class="campo oculto">
+                        <label for="cliente-direccion">Dirección en Culiacán</label>
+                        <input type="text" id="cliente-direccion" placeholder="Calle, número, colonia">
+                    </div>
+                </div>
+
+                <!-- Métodos de pago -->
+                <div class="bloque-form">
+                    <h4 class="bloque-titulo">Método de pago</h4>
+                    <div class="opciones-pago">
+                        <label class="pago-pill">
+                            <input type="radio" name="metodo-pago" value="Tarjeta (Stripe / Mercado Pago)" checked onchange="cambiarMetodoPago()">
+                            <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                                <line x1="2" x2="22" y1="10" y2="10"/>
+                            </svg>
+                            <span>Tarjeta</span>
+                        </label>
+                        <label class="pago-pill">
+                            <input type="radio" name="metodo-pago" value="Transferencia SPEI" onchange="cambiarMetodoPago()">
+                            <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+                            </svg>
+                            <span>SPEI</span>
+                        </label>
+                        <label class="pago-pill">
+                            <input type="radio" name="metodo-pago" value="Pago en Sucursal" onchange="cambiarMetodoPago()">
+                            <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+                                <path d="M2 7h20"/>
+                            </svg>
+                            <span>En Sucursal</span>
+                        </label>
+                    </div>
+
+                    <div id="pago-tarjeta-campos" class="subpanel-pago">
+                        <input type="text" id="tarjeta-numero" placeholder="Número de tarjeta (ej. 4242 4242 4242 4242)" maxlength="19">
+                        <div class="form-grid">
+                            <input type="text" id="tarjeta-exp" placeholder="MM/AA" maxlength="5">
+                            <input type="text" id="tarjeta-cvv" placeholder="CVV" maxlength="4">
+                        </div>
+                        <small class="nota-seguridad">
+                            <svg class="icono-svg icono-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Conexión cifrada SSL · Procesado de forma segura por pasarela PCI-DSS (modo demostración).
+                        </small>
+                    </div>
+
+                    <div id="pago-spei-info" class="subpanel-pago oculto">
+                        <p><strong>CLABE:</strong> 0127 3000 1234 5678 90 · <strong>Banco:</strong> BBVA</p>
+                        <small class="nota-seguridad">Envía tu comprobante por WhatsApp con el folio que recibirás al confirmar.</small>
+                    </div>
+
+                    <div id="pago-sucursal-info" class="subpanel-pago oculto">
+                        <p>Liquida en efectivo o con terminal al llegar a nuestra sucursal en Culiacán.</p>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-checkout" class="boton-final">CONFIRMAR PEDIDO</button>
+            </form>
+        </div>
+
+        <!-- MODAL CONFIRMACIÓN DE PEDIDO -->
+        <div id="modal-exito" class="modal-ventana modal-exito" onclick="event.stopPropagation()">
+            <button type="button" class="cerrar" aria-label="Cerrar" onclick="cerrarModales()">&times;</button>
+            <div class="icono-exito">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h2>¡Pedido Confirmado!</h2>
+            <p class="texto-exito">Tu solicitud quedó registrada correctamente.</p>
+            <div id="detalle-confirmacion" class="caja-folio"></div>
+            <div class="acciones-exito">
+                <button type="button" class="boton-final" onclick="abrirMisPedidos()">VER MIS PEDIDOS</button>
+                <button type="button" class="boton-cta-secundario" onclick="cerrarModales()">SEGUIR EXPLORANDO</button>
+            </div>
+        </div>
+
+        <!-- 7. MODAL GESTIÓN DE PEDIDOS -->
+        <div id="modal-pedidos" class="modal-ventana modal-pedidos" onclick="event.stopPropagation()">
+            <button type="button" class="cerrar" aria-label="Cerrar" onclick="cerrarModales()">&times;</button>
+            <h2 class="modal-titulo-borde">GESTIÓN DE PEDIDOS</h2>
+            <p class="modal-desc">Consulta el estado de tus citas y compras realizadas en Flow Barbero.</p>
+            <div id="lista-pedidos" class="lista-pedidos"></div>
+        </div>
+    </div>
+
+    <!-- 5. CARRITO DE COMPRAS LATERAL -->
+    <aside id="carrito-lateral" class="carrito-overlay" onclick="toggleCarrito()">
+        <div class="carrito-ventana" onclick="event.stopPropagation()">
+            <div class="carrito-header">
+                <div class="carrito-header-izq">
+                    <h3>MI CARRITO</h3>
+                    <button type="button" id="btn-vaciar-carrito" class="btn-vaciar oculto" onclick="vaciarCarrito()">Vaciar</button>
+                </div>
+                <button type="button" class="cerrar-carrito" aria-label="Cerrar carrito" onclick="toggleCarrito()">&times;</button>
+            </div>
+
+            <div id="lista-carrito" class="lista-carrito"></div>
+
+            <div class="carrito-footer">
+                <div class="puntos-flow-box">
+                    <span class="linea-icono">
+                        <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="6"/>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                        Puntos Flow a acumular:
+                    </span>
+                    <strong id="puntos-flow">0 pts</strong>
+                </div>
+                <div class="carrito-total-row">
+                    <span>SUBTOTAL:</span>
+                    <span id="precio-total" class="precio-destacado">$0</span>
+                </div>
+                <button type="button" class="boton-final" id="btn-finalizar" onclick="irAFinalizar()">FINALIZAR COMPRA</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button type="button" id="btn-volver-arriba" class="btn-volver-arriba" aria-label="Volver arriba" onclick="volverArriba()">
+        <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast-notificacion" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER / UBICACIÓN Y CONTACTO -->
+    <footer id="ubicacion" class="final">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">FLOW <span>BARBERO</span></div>
+                <p class="footer-eslogan">"Tú ya tienes el flow, nosotros ponemos el barbero."</p>
+                <p class="footer-texto">Barbería moderna y tienda especializada de grooming masculino en Culiacán, Sinaloa.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ubicación y Horarios</h4>
+                <p class="footer-texto linea-icono">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Blvd. Pedro Infante #2450, Desarrollo Urbano Tres Ríos, Culiacán, Sin.
+                </p>
+                <p class="footer-texto linea-icono">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Lun – Sáb: 10:00 AM – 8:00 PM
+                </p>
+                <p class="footer-texto linea-icono">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Dom: 11:00 AM – 5:00 PM
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto Directo</h4>
+                <p class="footer-texto linea-icono">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    WhatsApp: (667) 412-8900
+                </p>
+                <p class="footer-texto linea-icono">
+                    <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    flowbarbero.mx
+                </p>
+                <div class="footer-redes">
+                    <a href="https://wa.me/526674128900?text=Hola%20Flow%20Barbero,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn-whatsapp">
+                        <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        WhatsApp Business
+                    </a>
+                    <a href="#inicio" class="red-link">Instagram</a>
+                    <a href="#inicio" class="red-link">TikTok</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FLOW BARBERO · HÉCTOR JAVIER CARO TARÍN · NEGOCIOS ELECTRÓNICOS II</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
