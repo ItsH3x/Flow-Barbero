@@ -4,7 +4,7 @@
 
 Plataforma web integral (**O2O / B2C**) para reserva de citas de barbería y tienda en línea de productos de *grooming* masculino, construida sin frameworks pesados utilizando **HTML5, CSS3, JavaScript puro (ES6+)** en el frontend y **Python 3 + SQLite** en el backend.
 
-**Demo en vivo (GitHub Pages):** https://itsh3x.github.io/flow-barbero/
+**Demo en vivo (GitHub Pages):** https://itsh3x.github.io/Flow-Barbero/
 
 ---
 
@@ -63,8 +63,8 @@ Las 7 tablas (`clientes`, `barberos`, `servicios`, `productos`, `pedidos`, `deta
 No requiere instalar librerías adicionales (`pip` no es necesario):
 
 ```bash
-git clone https://github.com/ItsH3x/flow-barbero.git
-cd flow-barbero
+git clone https://github.com/ItsH3x/Flow-Barbero.git
+cd Flow-Barbero
 python3 server.py
 ```
 
