@@ -114,7 +114,7 @@ let PRODUCTOS = [
         precio: 145,
         presentacion: '40 g · Stock: 11 pzas',
         descCorta: 'Fijación extrema para dar forma al bigote. Resiste humedad y viento sin perder el estilo.',
-        descLarga: 'Elaborada con cera de abeja natural y manteca de karité para domar vellos rebeldes incluso en el clima cálido de Culiacán.',
+        descLarga: 'Elaborada con cera de abeja natural y manteca de karité para domar vellos rebeldes incluso en climas cálidos y húmedos.',
         beneficios: [
             'Fijación fuerte de larga duración (hasta 12 horas)',
             'Nutre e hidrata sin endurecer en exceso',
@@ -221,6 +221,7 @@ let PRODUCTOS = [
 ];
 
 const COSTO_ENVIO_LOCAL = 45;
+const PUERTO_SERVIDOR_LOCAL = '8080';
 let carrito = [];
 let categoriaActual = 'todos';
 let terminoBusqueda = '';
@@ -243,11 +244,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     await sincronizarConServidor();
 });
 
+function esServidorLocalPermitido() {
+    const { protocol, hostname, port } = window.location;
+    const esHttp = protocol === 'http:' || protocol === 'https:';
+    const esHostLocal = hostname === 'localhost' || hostname === '127.0.0.1';
+    return esHttp && esHostLocal && port === PUERTO_SERVIDOR_LOCAL;
+}
+
 async function sincronizarConServidor() {
-    if (!window.location.protocol.startsWith('http')) return;
+    if (!esServidorLocalPermitido()) {
+        modoServidor = false;
+        return;
+    }
     try {
         const res = await fetch('/api/catalogo', { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) {
+            modoServidor = false;
+            return;
+        }
         const data = await res.json();
         if (Array.isArray(data.productos) && data.productos.length > 0) {
             PRODUCTOS = data.productos;
@@ -306,6 +320,11 @@ function toggleMenuMovil() {
 
 function cerrarMenuMovil() {
     document.getElementById('nav-enlaces').classList.remove('abierto');
+}
+
+function cerrarBannerDemo() {
+    const banner = document.getElementById('demo-banner');
+    if (banner) banner.classList.add('oculto');
 }
 
 function mostrarToast(mensaje) {
@@ -555,6 +574,7 @@ function actualizarInterfazCarrito() {
     const totalElemento = document.getElementById('precio-total');
     const puntosElemento = document.getElementById('puntos-flow');
     const btnFinalizar = document.getElementById('btn-finalizar');
+    const btnWhatsApp = document.getElementById('btn-whatsapp-carrito');
 
     const totalUnidades = carrito.reduce((sum, item) => sum + item.cantidad, 0);
     contador.textContent = totalUnidades;
@@ -563,6 +583,10 @@ function actualizarInterfazCarrito() {
     if (carrito.length === 0) {
         lista.innerHTML = '<p class="carrito-vacio">Tu carrito está vacío.<br>Agrega un servicio o producto para comenzar.</p>';
         btnFinalizar.disabled = true;
+        if (btnWhatsApp) {
+            btnWhatsApp.disabled = true;
+            btnWhatsApp.removeAttribute('data-wa-url');
+        }
     } else {
         btnFinalizar.disabled = false;
         lista.innerHTML = carrito.map((item, index) => `
@@ -589,6 +613,167 @@ function actualizarInterfazCarrito() {
     const subtotal = calcularSubtotalCarrito();
     totalElemento.textContent = `$${subtotal}`;
     puntosElemento.textContent = `${Math.floor(subtotal / 10)} pts`;
+
+    if (btnWhatsApp && carrito.length > 0) {
+        btnWhatsApp.disabled = false;
+        btnWhatsApp.dataset.waUrl = construirUrlWhatsApp({
+            items: carrito,
+            total: subtotal,
+            puntos: Math.floor(subtotal / 10)
+        });
+    }
+}
+
+/* =========================================
+   SIMULACIÓN DE PEDIDO POR WHATSAPP (DEMO)
+   ========================================= */
+function escapeHtml(texto) {
+    return String(texto ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function construirMensajeWhatsApp({
+    folio = null,
+    cliente = '',
+    items = [],
+    barbero = null,
+    fechaCita = null,
+    entrega = null,
+    costoEnvio = 0,
+    metodoPago = null,
+    total = 0,
+    puntos = 0
+}) {
+    const servicios = items.filter(i => i.tipo === 'servicio');
+    const productos = items.filter(i => i.tipo === 'producto');
+    const lineas = [
+        'Hola Flow Barbero (Demo), te comparto el resumen de mi pedido:'
+    ];
+
+    if (folio) {
+        lineas.push(`Folio: ${folio}`);
+    }
+    if (cliente) {
+        lineas.push(`Cliente: ${cliente}`);
+    }
+
+    if (servicios.length > 0) {
+        lineas.push('', 'Servicios:');
+        servicios.forEach(s => {
+            lineas.push(`- ${s.nombre} ($${s.precio * s.cantidad} MXN)`);
+        });
+        if (barbero) {
+            lineas.push(`Barbero: ${barbero}`);
+        }
+        if (fechaCita) {
+            const fechaObj = new Date(fechaCita);
+            const fechaFormateada = Number.isNaN(fechaObj.getTime())
+                ? fechaCita
+                : fechaObj.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+            lineas.push(`Cita: ${fechaFormateada}`);
+        }
+    }
+
+    if (productos.length > 0) {
+        lineas.push('', 'Productos:');
+        productos.forEach(p => {
+            lineas.push(`- ${p.nombre} x${p.cantidad} ($${p.precio * p.cantidad} MXN)`);
+        });
+    }
+
+    if (entrega) {
+        lineas.push('', `Modalidad: ${entrega}`);
+    } else if (servicios.length > 0 && productos.length > 0) {
+        lineas.push('', 'Modalidad: Cita en sucursal + compra de productos');
+    } else if (servicios.length > 0) {
+        lineas.push('', 'Modalidad: Cita en sucursal');
+    } else if (productos.length > 0) {
+        lineas.push('', 'Modalidad: Recoger en sucursal o envío local (demo)');
+    }
+
+    if (costoEnvio > 0) {
+        lineas.push(`Envío local (demo): $${costoEnvio} MXN`);
+    }
+    if (metodoPago) {
+        lineas.push(`Método de pago: ${metodoPago}`);
+    }
+
+    lineas.push('', `Total: $${total} MXN (+${puntos} Puntos Flow)`);
+    lineas.push('(Mensaje generado desde la demo interactiva de Flow Barbero)');
+
+    return lineas.join('\n');
+}
+
+function construirUrlWhatsApp(datosPedido) {
+    const mensaje = construirMensajeWhatsApp(datosPedido);
+    return `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+}
+
+function obtenerDatosWhatsAppCheckout() {
+    const tieneServicios = carrito.some(i => i.tipo === 'servicio');
+    const tieneProductos = carrito.some(i => i.tipo === 'producto');
+    const envio = obtenerCostoEnvio();
+    const subtotal = calcularSubtotalCarrito();
+    const total = subtotal + envio;
+    const cliente = (document.getElementById('cliente-nombre')?.value || '').trim();
+    const barbero = tieneServicios ? (document.getElementById('cita-barbero')?.value || null) : null;
+    const fechaCita = tieneServicios ? (document.getElementById('cita-fecha')?.value || null) : null;
+    const direccion = envio > 0 ? (document.getElementById('cliente-direccion')?.value || '').trim() : '';
+    const metodoPago = document.querySelector('input[name="metodo-pago"]:checked')?.value || null;
+
+    let entrega = 'Atención en sucursal';
+    if (tieneProductos) {
+        entrega = envio > 0
+            ? (direccion ? `Envío local (demo) a ${direccion}` : 'Envío local (demo)')
+            : 'Recoger en sucursal';
+    }
+
+    return {
+        cliente,
+        items: carrito,
+        barbero,
+        fechaCita,
+        entrega,
+        costoEnvio: envio,
+        metodoPago,
+        total,
+        puntos: Math.floor(total / 10)
+    };
+}
+
+function enviarPedidoWhatsAppDesdeCarrito() {
+    if (carrito.length === 0) return;
+    const subtotal = calcularSubtotalCarrito();
+    const url = construirUrlWhatsApp({
+        items: carrito,
+        total: subtotal,
+        puntos: Math.floor(subtotal / 10)
+    });
+    window.open(url, '_blank', 'noopener,noreferrer');
+    mostrarToast('Abriendo resumen del carrito en WhatsApp (Demo)');
+}
+
+function actualizarUrlWhatsAppCheckout() {
+    const btn = document.getElementById('btn-whatsapp-checkout');
+    if (!btn) return;
+    if (carrito.length === 0) {
+        btn.disabled = true;
+        btn.removeAttribute('data-wa-url');
+        return;
+    }
+    btn.disabled = false;
+    btn.dataset.waUrl = construirUrlWhatsApp(obtenerDatosWhatsAppCheckout());
+}
+
+function enviarPedidoWhatsAppDesdeCheckout() {
+    if (carrito.length === 0) return;
+    const url = construirUrlWhatsApp(obtenerDatosWhatsAppCheckout());
+    window.open(url, '_blank', 'noopener,noreferrer');
+    mostrarToast('Abriendo resumen del pedido en WhatsApp (Demo)');
 }
 
 /* =========================================
@@ -655,7 +840,7 @@ function actualizarResumenCheckout() {
     `).join('');
 
     const lineaEnvio = envio > 0
-        ? `<div class="linea-resumen"><span>Envío local Culiacán</span><span>$${envio}</span></div>`
+        ? `<div class="linea-resumen"><span>Envío local (demo)</span><span>$${envio}</span></div>`
         : '';
 
     resumen.innerHTML = lineas + lineaEnvio + `
@@ -664,6 +849,7 @@ function actualizarResumenCheckout() {
             <span class="precio-destacado">$${total}</span>
         </div>
     `;
+    actualizarUrlWhatsAppCheckout();
 }
 
 function cambiarMetodoPago() {
@@ -679,11 +865,20 @@ function cambiarMetodoPago() {
     document.getElementById('tarjeta-numero').required = esTarjeta;
     document.getElementById('tarjeta-exp').required = esTarjeta;
     document.getElementById('tarjeta-cvv').required = esTarjeta;
+    actualizarUrlWhatsAppCheckout();
 }
 
 function configurarFormularioCheckout() {
     const form = document.getElementById('form-checkout');
     const inputTarjeta = document.getElementById('tarjeta-numero');
+
+    ['cliente-nombre', 'cita-barbero', 'cita-fecha', 'cliente-direccion'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', actualizarUrlWhatsAppCheckout);
+            el.addEventListener('change', actualizarUrlWhatsAppCheckout);
+        }
+    });
 
     // Formato amigable para número de tarjeta (grupos de 4)
     inputTarjeta.addEventListener('input', (e) => {
@@ -748,8 +943,9 @@ function configurarFormularioCheckout() {
                 barbero,
                 fechaCita,
                 entrega: tieneProductos
-                    ? (envio > 0 ? `Envío a domicilio (${direccion})` : 'Recoger en sucursal')
+                    ? (envio > 0 ? `Envío local demo (${direccion})` : 'Recoger en sucursal')
                     : 'Atención en sucursal',
+                costoEnvio: envio,
                 metodoPago,
                 total,
                 puntos: Math.floor(total / 10),
@@ -767,16 +963,32 @@ function configurarFormularioCheckout() {
 
 function mostrarConfirmacion(pedido) {
     const fechaCitaTxt = pedido.fechaCita
-        ? `<br><strong>Cita:</strong> ${new Date(pedido.fechaCita).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })} con ${pedido.barbero}`
+        ? `<br><strong>Cita:</strong> ${escapeHtml(new Date(pedido.fechaCita).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }))} con ${escapeHtml(pedido.barbero)}`
         : '';
 
     document.getElementById('detalle-confirmacion').innerHTML = `
-        <strong>Folio:</strong> ${pedido.folio}<br>
-        <strong>Cliente:</strong> ${pedido.cliente} (${pedido.telefono})${fechaCitaTxt}<br>
-        <strong>Entrega:</strong> ${pedido.entrega}<br>
-        <strong>Método de pago:</strong> ${pedido.metodoPago}<br>
+        <strong>Folio:</strong> ${escapeHtml(pedido.folio)}<br>
+        <strong>Cliente:</strong> ${escapeHtml(pedido.cliente)} (${escapeHtml(pedido.telefono)})${fechaCitaTxt}<br>
+        <strong>Entrega:</strong> ${escapeHtml(pedido.entrega)}<br>
+        <strong>Método de pago:</strong> ${escapeHtml(pedido.metodoPago)}<br>
         <strong>Total:</strong> $${pedido.total} MXN · <strong>+${pedido.puntos} Puntos Flow</strong>
     `;
+
+    const btnWhatsAppExito = document.getElementById('btn-whatsapp-exito');
+    if (btnWhatsAppExito) {
+        btnWhatsAppExito.href = construirUrlWhatsApp({
+            folio: pedido.folio,
+            cliente: pedido.cliente,
+            items: pedido.items || [],
+            barbero: pedido.barbero,
+            fechaCita: pedido.fechaCita,
+            entrega: pedido.entrega,
+            costoEnvio: pedido.costoEnvio || 0,
+            metodoPago: pedido.metodoPago,
+            total: pedido.total,
+            puntos: pedido.puntos
+        });
+    }
 
     abrirModal('modal-exito');
 }
@@ -872,27 +1084,42 @@ async function renderizarPedidos() {
 
     contenedor.innerHTML = pedidos.map(p => {
         const claseEstado = p.estado === 'Cancelado' ? 'estado-cancelado' : 'estado-confirmado';
-        const resumenItems = p.items.map(i => `${i.nombre}${i.cantidad > 1 ? ` x${i.cantidad}` : ''}`).join(', ');
+        const resumenItems = (p.items || []).map(i => `${escapeHtml(i.nombre)}${i.cantidad > 1 ? ` x${i.cantidad}` : ''}`).join(', ');
         const citaHtml = p.fechaCita
-            ? `<strong>Cita:</strong> ${new Date(p.fechaCita).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' })} · ${p.barbero}<br>`
+            ? `<strong>Cita:</strong> ${escapeHtml(new Date(p.fechaCita).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }))} · ${escapeHtml(p.barbero)}<br>`
             : '';
+        const waUrl = construirUrlWhatsApp({
+            folio: p.folio,
+            cliente: p.cliente,
+            items: p.items || [],
+            barbero: p.barbero,
+            fechaCita: p.fechaCita,
+            entrega: p.entrega,
+            costoEnvio: p.costoEnvio || 0,
+            metodoPago: p.metodoPago,
+            total: p.total,
+            puntos: p.puntos
+        });
 
         return `
             <div class="pedido-card">
                 <div class="pedido-top">
-                    <span class="pedido-folio">${p.folio}</span>
-                    <span class="estado-badge ${claseEstado}">${p.estado}</span>
+                    <span class="pedido-folio">${escapeHtml(p.folio)}</span>
+                    <span class="estado-badge ${claseEstado}">${escapeHtml(p.estado)}</span>
                 </div>
                 <div class="pedido-meta">
                     <strong>Artículos:</strong> ${resumenItems}<br>
                     ${citaHtml}
-                    <strong>Entrega:</strong> ${p.entrega}<br>
-                    <strong>Pago:</strong> ${p.metodoPago} · <strong>Fecha:</strong> ${p.fechaCreacion}
+                    <strong>Entrega:</strong> ${escapeHtml(p.entrega)}<br>
+                    <strong>Pago:</strong> ${escapeHtml(p.metodoPago)} · <strong>Fecha:</strong> ${escapeHtml(p.fechaCreacion)}
                 </div>
                 <div class="pedido-footer">
                     <strong class="precio-destacado">$${p.total} MXN (+${p.puntos} pts)</strong>
                     ${p.estado !== 'Cancelado'
-                        ? `<button type="button" class="btn-cancelar-pedido" onclick="cancelarPedido('${p.folio}')">Cancelar pedido</button>`
+                        ? `<div class="pedido-acciones">
+                               <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-pedido">WhatsApp</a>
+                               <button type="button" class="btn-cancelar-pedido" onclick="cancelarPedido('${escapeHtml(p.folio)}')">Cancelar pedido</button>
+                           </div>`
                         : ''}
                 </div>
             </div>

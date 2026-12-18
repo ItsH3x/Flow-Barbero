@@ -222,6 +222,82 @@ img { max-width: 100%; display: block; }
 }
 
 /* =========================================
+   BANNER DEMO INTERACTIVA
+   ========================================= */
+.demo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 6%;
+    background: linear-gradient(90deg, rgba(220, 38, 38, 0.14) 0%, rgba(17, 17, 21, 0.88) 45%, rgba(220, 38, 38, 0.1) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(220, 38, 38, 0.28);
+    position: relative;
+    z-index: 900;
+}
+
+.demo-banner-contenido {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(220, 38, 38, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: var(--blanco);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.demo-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rojo-hover);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+.demo-texto {
+    color: #d4d4d8;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.demo-cerrar {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--gris-texto);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+.demo-cerrar:hover {
+    color: var(--blanco);
+    border-color: var(--rojo-puro);
+    background: rgba(220, 38, 38, 0.16);
+}
+
+/* =========================================
    HERO / PÁGINA INICIAL
    ========================================= */
 .presentacion {
@@ -1028,6 +1104,46 @@ select:focus {
     color: var(--gris-suave);
 }
 
+.carrito-acciones,
+.checkout-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.boton-whatsapp-demo {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(22, 163, 74, 0.14);
+    color: #bbf7d0;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: var(--transition);
+}
+.boton-whatsapp-demo:hover:not(:disabled) {
+    background: #16a34a;
+    border-color: #22c55e;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.3);
+}
+.boton-whatsapp-demo:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 .boton-final {
     width: 100%;
     padding: 15px;
@@ -1130,8 +1246,31 @@ select:focus {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     padding-top: 10px;
     border-top: 1px solid #22222c;
+}
+.pedido-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-whatsapp-pedido {
+    background: rgba(22, 163, 74, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #86efac;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.btn-whatsapp-pedido:hover {
+    background: #16a34a;
+    color: #fff;
 }
 .btn-cancelar-pedido {
     background: transparent;
@@ -1290,21 +1429,25 @@ select:focus {
     .menu-toggle { display: flex; }
 
     .enlaces {
-        position: fixed;
-        top: 63px;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
-        background: rgba(10, 10, 14, 0.98);
+        background: #0a0a0e;
         border-bottom: 1px solid #22222c;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
         flex-direction: column;
         align-items: stretch;
         gap: 14px;
         padding: 20px 7%;
         display: none;
+        z-index: 1001;
     }
     .enlaces.abierto { display: flex; }
     .nav-btn-pedidos, .enlace-reserva { justify-content: center; text-align: center; }
 
+    .demo-banner { padding: 10px 6%; align-items: flex-start; }
+    .demo-texto { font-size: 0.78rem; }
     .presentacion { min-height: 62vh; padding: 50px 6%; }
     .seccion-servicios, .seccion-productos { padding: 56px 6%; }
     .form-grid, .opciones-radio, .opciones-pago { grid-template-columns: 1fr; }

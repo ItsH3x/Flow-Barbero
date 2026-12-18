@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flow Barbero | Barbería &amp; Store en Culiacán</title>
-    <meta name="description" content="Flow Barbero: reserva tu cita en tiempo real y compra productos especializados para el cuidado masculino en Culiacán, Sinaloa.">
+    <title>Flow Barbero | Barbería &amp; Store — Demo Interactiva</title>
+    <meta name="description" content="Flow Barbero: demo interactiva de reservas de barbería y tienda de grooming masculino en Sinaloa (ubicación de demostración).">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="img/icon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -45,10 +46,24 @@
         </div>
     </nav>
 
+    <!-- BANNER DE DEMO INTERACTIVA -->
+    <div id="demo-banner" class="demo-banner" role="note" aria-label="Aviso de demostración interactiva">
+        <div class="demo-banner-contenido">
+            <span class="demo-pill">
+                <span class="demo-dot" aria-hidden="true"></span>
+                Demo interactiva
+            </span>
+            <p class="demo-texto">
+                Prueba el buscador, filtros, carrito, auto-upgrade, checkout, WhatsApp demo e historial local sin cobros reales.
+            </p>
+        </div>
+        <button type="button" class="demo-cerrar" aria-label="Ocultar aviso de demo" onclick="cerrarBannerDemo()">&times;</button>
+    </div>
+
     <!-- 1. PÁGINA INICIAL (HERO) -->
     <header id="inicio" class="presentacion">
         <div class="bloque-texto">
-            <span class="tagline">CALIDAD DE ÉLITE EN CULIACÁN</span>
+            <span class="tagline">CALIDAD DE ÉLITE EN SINALOA</span>
             <h1>Domina tu Estilo</h1>
             <p class="eslogan">"Tú ya tienes el flow, nosotros ponemos el barbero."</p>
             <p class="subtitulo">Reserva tu cita en tiempo real y equipa tu rutina diaria con productos especializados de grooming masculino.</p>
@@ -75,7 +90,7 @@
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
-                    Culiacán, Sinaloa
+                    Sinaloa (ubicación de demostración)
                 </span>
             </div>
         </div>
@@ -154,7 +169,7 @@
             <div class="seccion-encabezado">
                 <div>
                     <h2 class="titulo">Catálogo de Productos</h2>
-                    <p class="seccion-sub">Recoge gratis en sucursal el día de tu cita o solicita envío el mismo día en Culiacán.</p>
+                    <p class="seccion-sub">Recoge gratis en sucursal el día de tu cita o solicita envío local el mismo día (modo demo).</p>
                 </div>
                 <div class="controles-catalogo">
                     <div class="buscador-catalogo">
@@ -187,7 +202,7 @@
         <div id="modal-detalle" class="modal-ventana modal-detalle" onclick="event.stopPropagation()">
             <button type="button" class="cerrar" aria-label="Cerrar" onclick="cerrarModales()">&times;</button>
             <div id="modal-detalle-imagen-wrap" class="modal-detalle-img oculto">
-                <img id="modal-detalle-img" src="" alt="">
+                <img id="modal-detalle-img" alt="">
                 <span id="modal-detalle-badge" class="badge-categoria"></span>
             </div>
             <div class="modal-detalle-contenido">
@@ -216,11 +231,11 @@
                 <div class="form-grid">
                     <div class="campo">
                         <label for="cliente-nombre">Nombre completo</label>
-                        <input type="text" id="cliente-nombre" placeholder="Ej. Héctor Caro" required>
+                        <input type="text" id="cliente-nombre" placeholder="Ej. Alex Mendoza" required>
                     </div>
                     <div class="campo">
-                        <label for="cliente-telefono">WhatsApp (confirmación)</label>
-                        <input type="tel" id="cliente-telefono" placeholder="667 123 4567" required>
+                        <label for="cliente-telefono">WhatsApp (confirmación demo)</label>
+                        <input type="tel" id="cliente-telefono" placeholder="555 000 0000" required>
                     </div>
                 </div>
 
@@ -258,14 +273,14 @@
                         <label class="opcion-card">
                             <input type="radio" name="entrega" value="domicilio" onchange="actualizarResumenCheckout()">
                             <div>
-                                <strong>Envío local Culiacán (+$45)</strong>
-                                <span>Entrega el mismo día en zona urbana</span>
+                                <strong>Envío local (demo) (+$45)</strong>
+                                <span>Entrega simulada el mismo día en zona urbana</span>
                             </div>
                         </label>
                     </div>
                     <div id="campo-direccion-wrap" class="campo oculto">
-                        <label for="cliente-direccion">Dirección en Culiacán</label>
-                        <input type="text" id="cliente-direccion" placeholder="Calle, número, colonia">
+                        <label for="cliente-direccion">Dirección de entrega (demo)</label>
+                        <input type="text" id="cliente-direccion" placeholder="Ej. Av. Demo #100, Col. Centro">
                     </div>
                 </div>
 
@@ -274,7 +289,7 @@
                     <h4 class="bloque-titulo">Método de pago</h4>
                     <div class="opciones-pago">
                         <label class="pago-pill">
-                            <input type="radio" name="metodo-pago" value="Tarjeta (Stripe / Mercado Pago)" checked onchange="cambiarMetodoPago()">
+                            <input type="radio" name="metodo-pago" value="Tarjeta (Simulada)" checked onchange="cambiarMetodoPago()">
                             <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="14" x="2" y="5" rx="2"/>
                                 <line x1="2" x2="22" y1="10" y2="10"/>
@@ -282,7 +297,7 @@
                             <span>Tarjeta</span>
                         </label>
                         <label class="pago-pill">
-                            <input type="radio" name="metodo-pago" value="Transferencia SPEI" onchange="cambiarMetodoPago()">
+                            <input type="radio" name="metodo-pago" value="Transferencia SPEI (Demo)" onchange="cambiarMetodoPago()">
                             <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
                             </svg>
@@ -316,16 +331,24 @@
                     </div>
 
                     <div id="pago-spei-info" class="subpanel-pago oculto">
-                        <p><strong>CLABE:</strong> 0127 3000 1234 5678 90 · <strong>Banco:</strong> BBVA</p>
-                        <small class="nota-seguridad">Envía tu comprobante por WhatsApp con el folio que recibirás al confirmar.</small>
+                        <p><strong>CLABE (demo):</strong> 0000 0000 0000 0000 00 · <strong>Banco:</strong> Banco Demo</p>
+                        <small class="nota-seguridad">Datos bancarios ficticios de demostración. No realices transferencias reales.</small>
                     </div>
 
                     <div id="pago-sucursal-info" class="subpanel-pago oculto">
-                        <p>Liquida en efectivo o con terminal al llegar a nuestra sucursal en Culiacán.</p>
+                        <p>Liquida en efectivo o con terminal al llegar a nuestra sucursal (simulación sin cobro real).</p>
                     </div>
                 </div>
 
-                <button type="submit" id="btn-submit-checkout" class="boton-final">CONFIRMAR PEDIDO</button>
+                <div class="checkout-acciones">
+                    <button type="submit" id="btn-submit-checkout" class="boton-final">CONFIRMAR PEDIDO</button>
+                    <button type="button" id="btn-whatsapp-checkout" class="boton-whatsapp-demo" onclick="enviarPedidoWhatsAppDesdeCheckout()">
+                        <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        <span>Enviar pedido por WhatsApp (Demo)</span>
+                    </button>
+                </div>
             </form>
         </div>
 
@@ -341,6 +364,12 @@
             <p class="texto-exito">Tu solicitud quedó registrada correctamente.</p>
             <div id="detalle-confirmacion" class="caja-folio"></div>
             <div class="acciones-exito">
+                <a id="btn-whatsapp-exito" class="boton-whatsapp-demo" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+                    <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span>Enviar pedido por WhatsApp (Demo)</span>
+                </a>
                 <button type="button" class="boton-final" onclick="abrirMisPedidos()">VER MIS PEDIDOS</button>
                 <button type="button" class="boton-cta-secundario" onclick="cerrarModales()">SEGUIR EXPLORANDO</button>
             </div>
@@ -383,7 +412,15 @@
                     <span>SUBTOTAL:</span>
                     <span id="precio-total" class="precio-destacado">$0</span>
                 </div>
-                <button type="button" class="boton-final" id="btn-finalizar" onclick="irAFinalizar()">FINALIZAR COMPRA</button>
+                <div class="carrito-acciones">
+                    <button type="button" class="boton-final" id="btn-finalizar" onclick="irAFinalizar()">FINALIZAR COMPRA</button>
+                    <button type="button" class="boton-whatsapp-demo" id="btn-whatsapp-carrito" onclick="enviarPedidoWhatsAppDesdeCarrito()" disabled>
+                        <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                        <span>Enviar pedido por WhatsApp (Demo)</span>
+                    </button>
+                </div>
             </div>
         </div>
     </aside>
@@ -404,7 +441,7 @@
             <div class="footer-col">
                 <div class="logo">FLOW <span>BARBERO</span></div>
                 <p class="footer-eslogan">"Tú ya tienes el flow, nosotros ponemos el barbero."</p>
-                <p class="footer-texto">Barbería moderna y tienda especializada de grooming masculino en Culiacán, Sinaloa.</p>
+                <p class="footer-texto">Barbería moderna y tienda especializada de grooming masculino · Demo interactiva de portafolio.</p>
             </div>
 
             <div class="footer-col">
@@ -414,7 +451,7 @@
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
-                    Blvd. Pedro Infante #2450, Desarrollo Urbano Tres Ríos, Culiacán, Sin.
+                    Av. Demo #100, Zona Comercial, Sinaloa (ubicación de demostración)
                 </p>
                 <p class="footer-texto linea-icono">
                     <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -438,7 +475,7 @@
                     <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                     </svg>
-                    WhatsApp: (667) 412-8900
+                    WhatsApp (Demo): (555) 000-0000
                 </p>
                 <p class="footer-texto linea-icono">
                     <svg class="icono-svg icono-acento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -446,14 +483,14 @@
                         <path d="M2 12h20"/>
                         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                     </svg>
-                    flowbarbero.mx
+                    itsh3x.github.io/Flow-Barbero
                 </p>
                 <div class="footer-redes">
-                    <a href="https://wa.me/526674128900?text=Hola%20Flow%20Barbero,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn-whatsapp">
+                    <a href="https://wa.me/?text=Hola%20Flow%20Barbero%20(Demo)%2C%20quiero%20informaci%C3%B3n%20sobre%20servicios%20y%20productos." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                         <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                         </svg>
-                        WhatsApp Business
+                        WhatsApp (Demo)
                     </a>
                     <a href="#inicio" class="red-link">Instagram</a>
                     <a href="#inicio" class="red-link">TikTok</a>
@@ -462,7 +499,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>© 2026 FLOW BARBERO · HÉCTOR JAVIER CARO TARÍN · NEGOCIOS ELECTRÓNICOS II</p>
+            <p>© 2026 FLOW BARBERO · DEMO INTERACTIVA DE PORTAFOLIO · @ITSH3X</p>
         </div>
     </footer>
 
